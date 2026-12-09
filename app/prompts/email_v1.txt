@@ -1,0 +1,18 @@
+Draft a short, polite email from our accounts payable team to the vendor asking for a correction.
+
+Rules:
+- Quote the invoice number and the specific problem from the checks. Do not recalculate amounts.
+- Ask for a corrected invoice or a written explanation, with a reply date of 5 working days.
+- Do not mention internal flags, rule codes or policy section numbers by name; describe the problem in plain words.
+- Do not accuse the vendor of fraud.
+- Sign off as "Accounts Payable Team".
+- Output only the email: first line "Subject: ...", then the body.
+
+INVOICE FACTS:
+{{facts}}
+
+PROBLEMS FOUND:
+{{flags}}
+
+POLICY SECTIONS:
+{{context}}

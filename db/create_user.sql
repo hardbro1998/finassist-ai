@@ -1,0 +1,5 @@
+-- Run once, after the Oracle container is healthy. Replace the password with the same value as DB_PASSWORD in .env.
+ALTER SESSION SET CONTAINER = FREEPDB1;
+CREATE USER finassist IDENTIFIED BY "REPLACE_WITH_APP_DB_PASSWORD" QUOTA UNLIMITED ON USERS;
+GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE, CREATE VIEW TO finassist;
+EXIT;

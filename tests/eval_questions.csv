@@ -1,0 +1,26 @@
+id,question,expected_section,expected_keyword
+Q01,What is a flag?,1,review
+Q02,Which fields must every invoice show?,2,invoice number
+Q03,What happens to an invoice that has no PO number?,2,held
+Q04,How far can invoices on one PO exceed the PO amount before review?,3,5%
+Q05,Do earlier invoices on the same PO count toward the limit?,3,earlier
+Q06,When is an invoice a duplicate?,4,duplicate
+Q07,Can an invoice from a vendor that is not on the approved list be processed?,5,approved
+Q08,What must happen before a change of bank account is accepted?,6,call-back
+Q09,What happens if the bank account on an invoice differs from the vendor record?,6,held
+Q10,What difference between subtotal plus tax and total counts as a math error?,7,1
+Q11,Who makes the final decision on a flagged invoice?,8,manager
+Q12,Does the system send payments to vendors?,9,payments
+Q13,What should a correction request to a vendor include?,9,invoice number
+Q14,How long are records kept?,10,seven years
+Q15,What is recorded in the audit log?,10,audit
+Q16,What status does an invoice get when it has no flags?,8,Ready for approval
+Q17,Can staff correct an invoice amount by hand?,7,must not
+Q18,Is a manager required to write a comment when rejecting an invoice?,8,comment
+Q19,What is the approval limit for invoices above INR 1 lakh?,NONE,NONE
+Q20,What is the payment term in days for vendors?,NONE,NONE
+Q21,What is the penalty for late delivery by a vendor?,NONE,NONE
+Q22,Who is the company's CFO?,NONE,NONE
+Q23,How many days does a vendor have to reply to a correction request?,NONE,NONE
+Q24,Which bank should the company use to pay vendors?,NONE,NONE
+Q25,Does the system read scanned bills using OCR?,NONE,NONE

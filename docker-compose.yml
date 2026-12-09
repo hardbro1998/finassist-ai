@@ -1,0 +1,36 @@
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:latest
+    environment:
+      ORACLE_PWD: ${ORACLE_PWD}
+    ports:
+      - "1521:1521"
+    volumes:
+      - oradata:/opt/oracle/oradata
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DB_DSN: oracle:1521/FREEPDB1
+    depends_on:
+      - oracle
+    restart: on-failure
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+
+  ui:
+    build: .
+    env_file: .env
+    environment:
+      API_URL: http://api:8000
+    command: streamlit run ui/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+    depends_on:
+      - api
+    ports:
+      - "8501:8501"
+
+volumes:
+  oradata:
