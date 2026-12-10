@@ -90,13 +90,6 @@ Results go to `tests/results/`, and each run adds a line to `tests/results/score
 - The model can be wrong, so a person approves every invoice.
 - Without login, this is a demo and not fit for real use.
 
-## Verify on first run
-
-This code was written without being run. On the first run, check these, because library details can change between versions:
-- `langchain_oracledb` `OracleVS` constructor and `add_texts` / `similarity_search` signatures
-- `langchain_google_genai` model names and the embedding model
-- Oracle container image name and the `sqlplus` connect string in the setup steps
-
 ## Evaluation results
 
 All data is synthetic (9 vendors, 9 purchase orders, 13 invoices, 8 planted errors). Results come from `python -m tests.run_eval` and `pytest`, with Gemini `gemini-3.5-flash-lite` and Oracle AI Database Free.
@@ -113,8 +106,3 @@ All data is synthetic (9 vendors, 9 purchase orders, 13 invoices, 8 planted erro
 
 The two prompt versions tied on this question set. The test set is small and written by the project author, so these numbers show the pipeline works end to end, not accuracy on real finance documents.
 
-## Limitations
-
-- Flags mean "review this", not "this is fraud". A well-made fake that matches real records would not be caught.
-- Text-based PDFs only; scanned invoices need OCR, which is not included.
-- There is no login, so this is a demo and not fit for real use.
