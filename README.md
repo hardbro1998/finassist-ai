@@ -96,3 +96,25 @@ This code was written without being run. On the first run, check these, because 
 - `langchain_oracledb` `OracleVS` constructor and `add_texts` / `similarity_search` signatures
 - `langchain_google_genai` model names and the embedding model
 - Oracle container image name and the `sqlplus` connect string in the setup steps
+
+## Evaluation results
+
+All data is synthetic (9 vendors, 9 purchase orders, 13 invoices, 8 planted errors). Results come from `python -m tests.run_eval` and `pytest`, with Gemini `gemini-3.5-flash-lite` and Oracle AI Database Free.
+
+| Check | Result |
+| --- | --- |
+| Unit tests | 16 passed |
+| Planted errors caught by the rules | 8 of 8 |
+| Clean invoices wrongly flagged | 0 of 5 |
+| Invoice field extraction (number, total, bank account, PO number) | 13/13 invoices, all four fields |
+| Policy questions answered correctly, prompt v1 | 25/25 |
+| Policy questions answered correctly, prompt v2 | 25/25 |
+| Right policy section retrieved (questions with a policy answer) | 18/18 |
+
+The two prompt versions tied on this question set. The test set is small and written by the project author, so these numbers show the pipeline works end to end, not accuracy on real finance documents.
+
+## Limitations
+
+- Flags mean "review this", not "this is fraud". A well-made fake that matches real records would not be caught.
+- Text-based PDFs only; scanned invoices need OCR, which is not included.
+- There is no login, so this is a demo and not fit for real use.
