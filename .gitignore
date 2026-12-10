@@ -6,3 +6,4 @@ tests/results/
 data/invoices/*.pdf
 data/seed/
 .venv/
+wheels/

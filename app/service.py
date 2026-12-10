@@ -275,10 +275,10 @@ def record_decision(invoice_id: int, decision: str, comment: str, user: str) -> 
     with get_connection() as conn:
         conn.cursor().execute(
             """
-            UPDATE invoices SET status = :status, decision = :decision, decision_comment = :comment
+            UPDATE invoices SET status = :status, decision = :decision, decision_comment = :dcomment
             WHERE invoice_id = :id
             """,
-            {"status": decision, "decision": decision, "comment": comment[:1000], "id": invoice_id},
+            {"status": decision, "decision": decision, "dcomment": comment[:1000], "id": invoice_id},
         )
         write_audit(conn, user, "DECISION", f"invoice {invoice_id}: {decision}")
         conn.commit()

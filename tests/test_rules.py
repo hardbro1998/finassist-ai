@@ -48,7 +48,7 @@ def test_guide_example_is_over_po_by_9000_and_18_percent():
 def test_over_po_counts_earlier_invoices_on_same_po():
     earlier = [{"invoice_number": "INV-0", "vendor_id": "V001", "po_number": "PO-88",
                 "total": Decimal("40000.00"), "invoice_date": date(2026, 9, 1)}]
-    inv = make_invoice(total=Decimal("12000.00"), subtotal=Decimal("12000.00"), tax=Decimal("0"))
+    inv = make_invoice(total=Decimal("15000.00"), subtotal=Decimal("15000.00"), tax=Decimal("0"))
     assert codes(check_invoice(inv, POS, VENDORS, earlier)) == ["OVER_PO"]
 
 
